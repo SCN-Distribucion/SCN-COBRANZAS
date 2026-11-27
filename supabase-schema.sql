@@ -26,3 +26,22 @@ create policy "seller settlements" on public.settlements for select using(seller
 create policy "seller collections" on public.collections for select using(seller_id=auth.uid() or exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('ADMINISTRACION','SUPERVISOR','ADMIN')));
 -- La creación transaccional de cobranzas debe implementarse mediante una función SECURITY DEFINER
 -- que valide: vendedor/PDV, recibo disponible, total imputado = total cobrado = medios de pago.
+
+
+-- V1.2: credenciales públicas WebAuthn/Passkeys. No almacena datos biométricos.
+create table if not exists public.webauthn_credentials(
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references public.profiles(id) on delete cascade,
+ credential_id text unique not null,
+ public_key text not null,
+ sign_count bigint not null default 0,
+ transports text[] default '{}',
+ device_name text,
+ active boolean not null default true,
+ created_at timestamptz default now(),
+ last_used_at timestamptz,
+ revoked_at timestamptz
+);
+alter table public.webauthn_credentials enable row level security;
+-- El registro y la autenticación deben validarse por Edge Functions con desafíos de un solo uso,
+-- verificación estricta de origin/rpId y actualización del contador. No insertar desde el navegador.

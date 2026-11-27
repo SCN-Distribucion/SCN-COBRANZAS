@@ -47,3 +47,16 @@ Cuando estas reglas estén definidas, debe agregarse una función transaccional 
 - `supabase-schema.sql`: esquema inicial para revisión.
 - `manifest.webmanifest` y `sw.js`: instalación PWA y caché de interfaz.
 - `assets/`: logos SCN.
+
+
+### Acceso biométrico / Passkeys
+- `auth.js` incorpora registro y acceso mediante WebAuthn en dispositivos compatibles.
+- La app no recibe ni almacena huellas o rostros.
+- En esta demo, la credencial se verifica localmente para probar la experiencia.
+- Producción requiere desafío y verificación criptográfica en Supabase Edge Function o servicio equivalente.
+- Se incluye alternativa de ingreso en modo demostración.
+
+### Archivos de privacidad
+- `privacy.html`
+- `SECURITY-PRIVACY.md`
+- `.gitignore`

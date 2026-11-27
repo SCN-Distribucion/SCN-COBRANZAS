@@ -9,7 +9,24 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="auth-locked">
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <img src="assets/logo-scn.png" alt="SCN" class="auth-logo">
+      <span class="auth-version">SCN COBRANZAS V1.2</span>
+      <h1 id="authTitle">Ingreso seguro</h1>
+      <p>Accedé con tu correo corporativo. En dispositivos compatibles también podés usar huella, reconocimiento facial, PIN o patrón mediante Passkeys.</p>
+      <label for="loginEmail">Correo corporativo</label>
+      <input id="loginEmail" type="email" autocomplete="username webauthn" placeholder="usuario@scndistribucion.com.ar">
+      <button id="bioLoginBtn" class="primary auth-action" type="button" disabled>Ingresar con datos biométricos / Passkey</button>
+      <button id="demoLoginBtn" class="secondary auth-action" type="button">Ingresar en modo demostración</button>
+      <button id="enrollBioBtn" class="link auth-link" type="button">Activar acceso biométrico en este dispositivo</button>
+      <button id="revokeBioBtn" class="link auth-link danger-link" type="button">Revocar acceso de este dispositivo</button>
+      <div id="authMessage" class="auth-message info" aria-live="polite">SCN no recibe ni almacena tu huella o rostro. La validación la realiza el sistema operativo.</div>
+      <a href="privacy.html" class="auth-privacy">Privacidad y seguridad</a>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <header class="topbar">
     <button class="icon-btn mobile-only" id="menuBtn" aria-label="Abrir menú">☰</button>
@@ -40,7 +57,7 @@
       <label for="roleSelect">Vista de demostración</label>
       <select id="roleSelect"><option value="seller">Vendedor</option><option value="admin">Administración</option></select>
     </div>
-    <div class="sidebar-foot">SCN COBRANZAS · V1<br><small>Modo demostración local</small></div>
+    <div class="sidebar-foot">SCN COBRANZAS · V1.2<br><small>Modo demostración local</small><br><a href="privacy.html" style="color:#fff">Privacidad y seguridad</a></div>
   </aside>
 
   <main class="main" id="main">
@@ -110,6 +127,7 @@
   </main>
   <div class="modal hidden" id="confirmModal"><div class="modal-card"><h2>¿Cerrar la rendición?</h2><p>Después del cierre no podrás editarla hasta que Administración habilite una corrección.</p><textarea id="closeNote" placeholder="Observación de cierre (opcional)"></textarea><div><button class="secondary" id="cancelClose">Cancelar</button><button class="primary amber-bg" id="confirmClose">Cerrar rendición</button></div></div></div>
   <script src="config.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
