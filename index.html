@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3f418f">
+  <title>SCN COBRANZAS</title>
+  <link rel="icon" href="assets/favicon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <header class="topbar">
+    <button class="icon-btn mobile-only" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <img src="assets/logo-scn.png" class="brand-logo" alt="SCN">
+    <div class="brand-copy"><strong>COBRANZAS</strong><small>Gestión de cuentas corrientes</small></div>
+    <div class="top-actions">
+      <span class="sync-chip"><i></i> Datos al <b>27/11/2026</b></span>
+      <button class="avatar" id="profileBtn" title="Perfil">PR</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="user-card">
+      <div class="avatar big">PR</div>
+      <div><strong>Paola Rosales</strong><small>Vendedor · Código 01</small></div>
+    </div>
+    <nav id="nav">
+      <button data-view="home" class="active"><span>⌂</span> Inicio</button>
+      <button data-view="clients"><span>▤</span> Mis clientes</button>
+      <button data-view="nearby"><span>⌖</span> Clientes cercanos</button>
+      <button data-view="new"><span>＋</span> Nueva cobranza</button>
+      <button data-view="settlement"><span>▣</span> Mi rendición <b class="badge" id="settlementCount">3</b></button>
+      <button data-view="receipts"><span>▧</span> Mis recibos</button>
+      <button data-view="observations"><span>!</span> Observaciones <b class="badge danger">1</b></button>
+      <button data-view="admin" id="adminNav"><span>◆</span> Administración</button>
+    </nav>
+    <div class="mode-box">
+      <label for="roleSelect">Vista de demostración</label>
+      <select id="roleSelect"><option value="seller">Vendedor</option><option value="admin">Administración</option></select>
+    </div>
+    <div class="sidebar-foot">SCN COBRANZAS · V1<br><small>Modo demostración local</small></div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="view active" id="view-home">
+      <div class="page-head"><div><h1>Buen día, Paola</h1><p>Tu cartera y rendición activa de esta semana.</p></div><button class="primary" data-go="new">＋ Nueva cobranza</button></div>
+      <div class="alert info"><b>Rendición abierta:</b> del lunes 23 al viernes 27 de noviembre. Cerrala cuando termines el recorrido de hoy.</div>
+      <div class="metrics">
+        <article><span>Deuda asignada</span><strong id="metricDebt">$ 12.640.850</strong><small>38 PDV con saldo</small></article>
+        <article><span>Deuda vencida</span><strong class="red">$ 8.720.400</strong><small>69% de tu cartera</small></article>
+        <article><span>Cobrado esta semana</span><strong class="green" id="metricCollected">$ 1.275.300</strong><small id="metricReceipts">3 recibos cargados</small></article>
+        <article><span>Pendiente de reflejo</span><strong class="amber">$ 425.000</strong><small>2 cobranzas vs. ERP</small></article>
+      </div>
+      <div class="grid-2">
+        <article class="panel"><div class="panel-head"><h2>Prioridades de cobranza</h2><button class="link" data-go="clients">Ver cartera</button></div><div id="priorityList"></div></article>
+        <article class="panel"><div class="panel-head"><h2>Últimas cobranzas</h2><button class="link" data-go="settlement">Ver rendición</button></div><div id="recentCollections"></div></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-clients">
+      <div class="page-head"><div><h1>Mis clientes</h1><p>Solo se muestra la deuda asignada al vendedor autenticado.</p></div><button class="primary" data-go="new">＋ Nueva cobranza</button></div>
+      <div class="searchbar"><span>⌕</span><input id="clientSearch" placeholder="Buscar por cliente, PDV, dirección o factura"><button id="clearSearch">Limpiar</button></div>
+      <div class="filters" id="clientFilters"><button class="active" data-filter="all">Todos</button><button data-filter="overdue">Vencidos</button><button data-filter="current">No vencidos</button><button data-filter="collected">Cobrados esta semana</button></div>
+      <div id="clientsList" class="client-list"></div>
+    </section>
+
+    <section class="view" id="view-nearby">
+      <div class="page-head"><div><h1>Clientes cercanos</h1><p>La ubicación se usa solo al solicitarla y no se guarda en esta versión.</p></div><button class="primary" id="locateBtn">⌖ Usar mi ubicación</button></div>
+      <div id="locationStatus" class="alert info">Permití el acceso a la ubicación para ordenar tus PDV por distancia. También podés usar las coordenadas de demostración.</div>
+      <div class="nearby-controls"><label>Radio <select id="radius"><option value="1">1 km</option><option value="3" selected>3 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="999">Todos</option></select></label><button class="secondary" id="demoLocation">Usar ubicación de demostración</button></div>
+      <div id="nearbyList" class="client-list"></div>
+    </section>
+
+    <section class="view" id="view-new">
+      <div class="page-head"><div><h1>Nueva cobranza</h1><p>Un recibo físico, un cliente y un PDV.</p></div><span class="step-indicator" id="stepIndicator">Paso 1 de 4</span></div>
+      <div class="wizard panel">
+        <div class="wizard-steps"><button class="active" data-step="1">1 <span>Cliente y PDV</span></button><button data-step="2">2 <span>Facturas</span></button><button data-step="3">3 <span>Recibo y pago</span></button><button data-step="4">4 <span>Confirmación</span></button></div>
+        <div class="wizard-body">
+          <div class="step active" id="step-1"><h2>Seleccioná el cliente y el punto de venta</h2><div class="field"><label>Buscar</label><input id="wizardSearch" placeholder="Nombre, PDV o dirección"></div><div id="wizardClients" class="select-list"></div></div>
+          <div class="step" id="step-2"><div class="selected-context" id="selectedContext"></div><h2>Seleccioná las facturas que está pagando</h2><div id="invoiceList"></div><div class="wizard-total"><span>Total aplicado</span><strong id="allocationTotal">$ 0</strong></div></div>
+          <div class="step" id="step-3"><div class="form-grid"><div class="field"><label>Número de recibo físico</label><select id="receiptSelect"></select><small>Solo recibos asignados y disponibles.</small></div><div class="field"><label>Fecha del cobro</label><input type="date" id="collectionDate"></div></div><h2>Medios de pago</h2><div id="payments"></div><button class="secondary" id="addPayment">＋ Agregar medio de pago</button><div class="wizard-total"><span>Total medios de pago</span><strong id="paymentsTotal">$ 0</strong></div><div class="field"><label>Observaciones</label><textarea id="collectionNote" placeholder="Dato relevante para Administración"></textarea></div></div>
+          <div class="step" id="step-4"><h2>Revisá antes de confirmar</h2><div id="collectionSummary" class="summary-card"></div><div id="balanceCheck" class="alert"></div></div>
+        </div>
+        <div class="wizard-actions"><button class="secondary" id="prevStep">Atrás</button><button class="primary" id="nextStep">Continuar</button><button class="primary success hidden" id="confirmCollection">Confirmar cobranza</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-settlement">
+      <div class="page-head"><div><h1>Mi rendición</h1><p>Período del 23/11/2026 al 27/11/2026.</p></div><button class="primary amber-bg" id="closeSettlement">Cerrar rendición</button></div>
+      <div class="metrics compact"><article><span>Estado</span><strong id="settlementStatus">ABIERTA</strong><small>Edición habilitada</small></article><article><span>Total recibos</span><strong id="settlementTotal">$ 1.275.300</strong><small id="settlementReceiptQty">3 cobranzas</small></article><article><span>Total valores</span><strong id="valuesTotal">$ 1.275.300</strong><small>Medios declarados</small></article><article><span>Diferencia</span><strong class="green" id="differenceTotal">$ 0</strong><small>Preliminar</small></article></div>
+      <article class="panel"><div class="panel-head"><h2>Detalle de cobranzas</h2><button class="secondary" data-go="new">＋ Agregar</button></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Recibo</th><th>Cliente / PDV</th><th>Facturas</th><th>Medios</th><th class="right">Total</th></tr></thead><tbody id="settlementRows"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="view-receipts">
+      <div class="page-head"><div><h1>Mis recibos</h1><p>Control individual de la numeración física asignada.</p></div></div><div id="receiptGrid" class="receipt-grid"></div>
+    </section>
+
+    <section class="view" id="view-observations">
+      <div class="page-head"><div><h1>Observaciones</h1><p>Correcciones habilitadas por Administración.</p></div></div>
+      <article class="panel observation"><span class="status red-bg">OBSERVADA</span><h2>Rendición 16/11 al 20/11</h2><p><b>Recibo 107352:</b> el número de operación de la transferencia no coincide con el comprobante.</p><p class="muted">Administración habilitó la corrección dirigida. El resto de la rendición continúa bloqueado.</p><button class="primary">Corregir elemento marcado</button><button class="secondary">Ver rendición completa</button></article>
+    </section>
+
+    <section class="view" id="view-admin">
+      <div class="page-head"><div><h1>Administración</h1><p>Arqueo asincrónico y seguimiento de rendiciones.</p></div><span class="status blue-bg">ROL ADMINISTRACIÓN</span></div>
+      <div class="metrics compact"><article><span>Pendientes de arqueo</span><strong>7</strong><small>Rendiciones cerradas</small></article><article><span>En revisión</span><strong>3</strong><small>Tomadas por Administración</small></article><article><span>Observadas</span><strong class="red">2</strong><small>Esperando corrección</small></article><article><span>Diferencia acumulada</span><strong class="amber">$ 8.426</strong><small>Con explicación pendiente</small></article></div>
+      <article class="panel"><div class="panel-head"><h2>Rendiciones para controlar</h2><select><option>Todos los estados</option><option>Cerrada</option><option>En arqueo</option><option>Observada</option></select></div><div class="table-wrap"><table><thead><tr><th>Vendedor</th><th>Período</th><th>Estado</th><th>Recibos</th><th class="right">Declarado</th><th class="right">Diferencia</th><th></th></tr></thead><tbody><tr><td>Paola Rosales</td><td>23/11–27/11</td><td><span class="status amber-bg">CERRADA</span></td><td>18</td><td class="right">$ 9.157.449</td><td class="right">-$ 32</td><td><button class="link">Iniciar arqueo</button></td></tr><tr><td>Mónica Torres</td><td>23/11–27/11</td><td><span class="status blue-bg">EN ARQUEO</span></td><td>14</td><td class="right">$ 5.865.939</td><td class="right red">$ 1.994</td><td><button class="link">Continuar</button></td></tr><tr><td>Claudia Menci</td><td>23/11–27/11</td><td><span class="status red-bg">OBSERVADA</span></td><td>11</td><td class="right">$ 3.421.575</td><td class="right red">$ 57</td><td><button class="link">Ver corrección</button></td></tr></tbody></table></div></article>
+    </section>
+  </main>
+  <div class="modal hidden" id="confirmModal"><div class="modal-card"><h2>¿Cerrar la rendición?</h2><p>Después del cierre no podrás editarla hasta que Administración habilite una corrección.</p><textarea id="closeNote" placeholder="Observación de cierre (opcional)"></textarea><div><button class="secondary" id="cancelClose">Cancelar</button><button class="primary amber-bg" id="confirmClose">Cerrar rendición</button></div></div></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
