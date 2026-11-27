@@ -68,3 +68,13 @@ Cuando estas reglas estén definidas, debe agregarse una función transaccional 
 - Nueva evidencia del recibo: tomar foto con cámara trasera o subir JPG, PNG, WEBP o PDF.
 - Validación demostrativa de formato y tamaño máximo de 10 MB.
 - En producción los archivos deberán guardarse en Supabase Storage privado, no en GitHub ni localStorage.
+
+
+## V1.4 - Lectura asistida de comprobantes
+- Flujo de análisis para fotos y PDF adjuntos.
+- Campos propuestos: tipo, importe, fecha, referencia, entidad y cliente sugerido.
+- Coincidencia contra clientes y saldos visibles del vendedor.
+- Alertas para operaciones pendientes, programadas, rechazadas o canceladas.
+- Botón de demostración claramente identificado mientras el endpoint OCR no está configurado.
+- `config.js` incorpora `documentAnalysisEndpoint`.
+- La confirmación humana continúa siendo obligatoria.
