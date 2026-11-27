@@ -13,7 +13,7 @@
   <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-card">
       <img src="assets/logo-scn.png" alt="SCN" class="auth-logo">
-      <span class="auth-version">SCN COBRANZAS V1.2</span>
+      <span class="auth-version">SCN COBRANZAS V1.3</span>
       <h1 id="authTitle">Ingreso seguro</h1>
       <p>Accedé con tu correo corporativo. En dispositivos compatibles también podés usar huella, reconocimiento facial, PIN o patrón mediante Passkeys.</p>
       <label for="loginEmail">Correo corporativo</label>
@@ -57,7 +57,7 @@
       <label for="roleSelect">Vista de demostración</label>
       <select id="roleSelect"><option value="seller">Vendedor</option><option value="admin">Administración</option></select>
     </div>
-    <div class="sidebar-foot">SCN COBRANZAS · V1.2<br><small>Modo demostración local</small><br><a href="privacy.html" style="color:#fff">Privacidad y seguridad</a></div>
+    <div class="sidebar-foot">SCN COBRANZAS · V1.3<br><small>Modo demostración local</small><br><a href="privacy.html" style="color:#fff">Privacidad y seguridad</a></div>
   </aside>
 
   <main class="main" id="main">
@@ -97,7 +97,7 @@
         <div class="wizard-body">
           <div class="step active" id="step-1"><h2>Seleccioná el cliente y el punto de venta</h2><div class="field"><label>Buscar</label><input id="wizardSearch" placeholder="Nombre, PDV o dirección"></div><div id="wizardClients" class="select-list"></div></div>
           <div class="step" id="step-2"><div class="selected-context" id="selectedContext"></div><h2>Seleccioná las facturas que está pagando</h2><div id="invoiceList"></div><div class="wizard-total"><span>Total aplicado</span><strong id="allocationTotal">$ 0</strong></div></div>
-          <div class="step" id="step-3"><div class="form-grid"><div class="field"><label>Número de recibo físico</label><select id="receiptSelect"></select><small>Solo recibos asignados y disponibles.</small></div><div class="field"><label>Fecha del cobro</label><input type="date" id="collectionDate"></div></div><h2>Medios de pago</h2><div id="payments"></div><button class="secondary" id="addPayment">＋ Agregar medio de pago</button><div class="wizard-total"><span>Total medios de pago</span><strong id="paymentsTotal">$ 0</strong></div><div class="field"><label>Observaciones</label><textarea id="collectionNote" placeholder="Dato relevante para Administración"></textarea></div></div>
+          <div class="step" id="step-3"><div class="form-grid"><div class="field"><label>Número de recibo físico</label><select id="receiptSelect"></select><small>Solo recibos asignados y disponibles.</small></div><div class="field"><label>Fecha del cobro</label><input type="date" id="collectionDate"></div></div><h2>Medios de pago</h2><div id="payments"></div><button class="secondary" id="addPayment">＋ Agregar medio de pago</button><div class="wizard-total"><span>Total medios de pago</span><strong id="paymentsTotal">$ 0</strong></div><div class="receipt-evidence"><h2>Respaldo del recibo</h2><p class="muted">Tomá una foto desde el teléfono o seleccioná una imagen/PDF. En producción se guardará en Storage privado.</p><div class="evidence-actions"><label class="secondary evidence-btn" for="receiptCamera">📷 Tomar foto</label><input id="receiptCamera" class="file-input" type="file" accept="image/*" capture="environment"><label class="secondary evidence-btn" for="receiptFile">⬆ Subir archivo o imagen</label><input id="receiptFile" class="file-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div><div id="evidencePreview" class="evidence-preview"><span>Sin archivo adjunto</span></div></div><div class="field"><label>Observaciones</label><textarea id="collectionNote" placeholder="Dato relevante para Administración"></textarea></div></div>
           <div class="step" id="step-4"><h2>Revisá antes de confirmar</h2><div id="collectionSummary" class="summary-card"></div><div id="balanceCheck" class="alert"></div></div>
         </div>
         <div class="wizard-actions"><button class="secondary" id="prevStep">Atrás</button><button class="primary" id="nextStep">Continuar</button><button class="primary success hidden" id="confirmCollection">Confirmar cobranza</button></div>

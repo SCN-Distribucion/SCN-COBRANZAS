@@ -60,3 +60,11 @@ Cuando estas reglas estén definidas, debe agregarse una función transaccional 
 - `privacy.html`
 - `SECURITY-PRIVACY.md`
 - `.gitignore`
+
+
+## V1.3
+- Diseño responsive unificado para teléfono, tablet, notebook y escritorio.
+- Listas y prioridades ya no superponen importe, vencimiento y datos del cliente.
+- Nueva evidencia del recibo: tomar foto con cámara trasera o subir JPG, PNG, WEBP o PDF.
+- Validación demostrativa de formato y tamaño máximo de 10 MB.
+- En producción los archivos deberán guardarse en Supabase Storage privado, no en GitHub ni localStorage.
